@@ -9,7 +9,7 @@ Moodle plugin which enhances the Moodle filepicker with a cropping functionality
 Requirements
 ------------
 
-This plugin requires Moodle 5.2+
+This plugin requires Moodle 5.3+
 
 
 Motivation for this plugin

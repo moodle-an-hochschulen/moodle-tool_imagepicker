@@ -4,6 +4,10 @@ moodle-tool_imagepicker
 Changes
 -------
 
+### Unreleased
+
+* 2026-12-10 - Prepare compatibility for Moodle 5.3.
+
 ### v5.2-r1
 
 * 2026-12-10 - Prepare compatibility for Moodle 5.2.
