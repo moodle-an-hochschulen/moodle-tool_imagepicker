@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'tool_imagepicker';
-$plugin->version = 2026072000;
-$plugin->release = 'v5.0-r1';
+$plugin->version = 2026072001;
+$plugin->release = 'v5.0-r2';
 $plugin->requires = 2025041400;
 $plugin->supported = [500, 500];
 $plugin->maturity = MATURITY_STABLE;
