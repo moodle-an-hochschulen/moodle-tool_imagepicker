@@ -356,14 +356,18 @@ class originals {
      * @return array The place, with keys 'contextid', 'component', 'filearea' and 'itemid'.
      */
     public static function resolve_place(stored_file $draftfile): array {
-        // Read the source field of the draft file. Core stores a serialized object there, so unserializing may well fail for
-        // a file which was not prepared by file_prepare_draft_area(). We therefore suppress the warning and simply fall back
-        // below if we do not get what we expect. The object is a plain one, so nothing else is allowed to be unserialized.
-        $source = @unserialize((string) $draftfile->get_source(), ['allowed_classes' => ['stdClass']]);
+        // Read the source field of the draft file. Core stores a serialized plain object there, but a file which was not
+        // prepared by file_prepare_draft_area() may carry anything (a plain URL, a serialized array, an object of another
+        // class). Only what looks like the plain object that core writes is unserialized at all, and that is done with the
+        // core helper which allows nothing but plain objects. As even such a string may be damaged, the warning is
+        // suppressed and we simply fall back below if we do not get what we expect.
+        $rawsource = (string) $draftfile->get_source();
+        $source = null;
+        if (str_starts_with($rawsource, 'O:8:"stdClass":')) {
+            $source = @unserialize_object($rawsource);
+        }
 
-        // If the source names the place which the file was copied from, that is the place we are after. Anything which is
-        // not the plain object that core writes (a serialized array, or an object of a class which was not allowed above and
-        // hence came back incomplete) is not what we are after either.
+        // If the source names the place which the file was copied from, that is the place we are after.
         if ($source instanceof stdClass && !empty($source->original)) {
             try {
                 $reference = file_storage::unpack_reference($source->original);

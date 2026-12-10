@@ -125,6 +125,7 @@ final class originals_test extends \advanced_testcase {
             'a serialized object without a reference' => [serialize((object) ['source' => 'somewhere']), false],
             'a serialized array rather than an object' => [serialize(['original' => 'abc']), false],
             'a serialized object of a class which is not allowed' => ['O:3:"foo":1:{s:8:"original";s:3:"abc";}', false],
+            'a serialized object which is damaged' => ['O:8:"stdClass":1:{s:8:"orig', false],
             'a reference which is not base64' => [serialize((object) ['original' => 'not base64!!']), true],
             'a reference which does not unserialize' => [serialize((object) ['original' => base64_encode('garbage')]), true],
             'a reference without a context' => [serialize((object) ['original' => \file_storage::pack_reference([
