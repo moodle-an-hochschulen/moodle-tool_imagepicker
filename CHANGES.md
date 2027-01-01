@@ -4,6 +4,10 @@ moodle-tool_imagepicker
 Changes
 -------
 
+### Unreleased
+
+* 2027-01-01 - Align README.md and SECURITY.md with our organization's revised documentation standards.
+
 ### v5.2-r1
 
 * 2026-12-10 - Prepare compatibility for Moodle 5.2.
