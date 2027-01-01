@@ -4,6 +4,10 @@ moodle-tool_imagepicker
 Changes
 -------
 
+### Unreleased
+
+* 2027-01-01 - Align README.md and SECURITY.md with our organization's revised documentation standards.
+
 ### v5.0-r2
 
 * 2026-12-10 - Bugfix: Use unserialize_object() instead of unserialize() to satisfy the Moodle Code Checker.
